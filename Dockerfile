@@ -76,11 +76,6 @@ RUN sed -i "/'simple_style': EnumStringSetting(/,/center_alignment/ s/choices=\[
 && sed -i "s/SIMPLE_STYLE = ('auto', 'light', 'dark', 'black')/SIMPLE_STYLE = ('auto', 'light', 'dark', 'black', 'paulgo', 'latte', 'frappe', 'macchiato', 'mocha', 'kagi', 'brave', 'moa', 'night', 'dracula', 'gruvbox', 'gruvboxmat', 'everforest', 'nord', 'matcha', 'evergarden')/" searx/settings_defaults.py \
 && sed -i "s/{%- for name in \['auto', 'light', 'dark', 'black'\] -%}/{%- for name in \['auto', 'light', 'dark', 'black', 'paulgo', 'latte', 'frappe', 'macchiato', 'mocha', 'kagi', 'brave', 'moa', 'night', 'dracula', 'gruvbox', 'gruvboxmat', 'everforest', 'nord', 'matcha', 'evergarden'\] -%}/" searx/templates/simple/preferences/theme.html
 
-# privacy policy and donation page templates
-COPY --chown=searxng:searxng ./src/privacy-policy/privacy-policy.html searx/templates/simple/privacy-policy.html
-COPY --chown=searxng:searxng ./src/donation/donation.html searx/templates/simple/donation.html
-COPY --chown=searxng:searxng ./src/api/api.html searx/templates/simple/api.html
-
 # include patches for captcha
 COPY --chown=searxng:searxng ./src/captcha/captcha.py searx/captcha.py
 COPY --chown=searxng:searxng ./src/captcha/captcha.html searx/templates/simple/captcha.html
@@ -91,7 +86,6 @@ RUN sed -i '/search_obj = searx.search.SearchWithPlugins(search_query, sxng_requ
 COPY --chown=searxng:searxng ./src/search/supplemental_timeout.py searx/search/supplemental_timeout.py
 COPY --chown=searxng:searxng ./src/search/google_autocomplete_icons.py searx/search/google_autocomplete_icons.py
 COPY --chown=searxng:searxng ./src/search/privau_wsgi.py searx/privau_wsgi.py
-COPY --chown=searxng:searxng ./src/auth/auth.py searx/auth.py
 
 # set default settings
 RUN sed -i -e "/safe_search:/s/0/1/g" \
@@ -236,13 +230,12 @@ EXPOSE 8080
 
 # set env
 ENV GRANIAN_PROCESS_NAME="searxng" GRANIAN_INTERFACE="wsgi" GRANIAN_HOST="::" GRANIAN_PORT="8080" GRANIAN_WEBSOCKETS="false" GRANIAN_BLOCKING_THREADS="4" GRANIAN_WORKERS_KILL_TIMEOUT="30" GRANIAN_BLOCKING_THREADS_IDLE_TIMEOUT="300" \
-IMAGE_PROXY=true PROXY= VALKEY_URL= REDIS_URL= LIMITER= BASE_URL= SECRET_KEY= CAPTCHA= AUTHORISED_API= MARGINALIA_API= JINA_API= BRAVE_API= NAME= SEARCH_DEFAULT_LANG= SEARCH_ENGINE_ACCESS_DENIED= SEARCH_ENGINE_CAPTCHA= ENGINE_TIMEOUT= PUBLIC_INSTANCE= \
+IMAGE_PROXY=true PROXY= VALKEY_URL= REDIS_URL= LIMITER= BASE_URL= SECRET_KEY= CAPTCHA= MARGINALIA_API= JINA_API= BRAVE_API= NAME= SEARCH_DEFAULT_LANG= SEARCH_ENGINE_ACCESS_DENIED= SEARCH_ENGINE_CAPTCHA= ENGINE_TIMEOUT= PUBLIC_INSTANCE= \
 GOOGLE_DEFAULT=true BING_DEFAULT= BRAVE_DEFAULT= DUCKDUCKGO_DEFAULT= STARTPAGE_DEFAULT= WIKIPEDIA_DEFAULT= WIKIDATA_DEFAULT= DDG_DEFINITIONS_DEFAULT= \
 LUXXLE_DEFAULT= ISEEK_DEFAULT= YANDEX_DEFAULT= YAHOO_DEFAULT= SWISSCOWS_DEFAULT= DOGPILE_DEFAULT= PRIVACYWALL_DEFAULT= VUHUV_DEFAULT= GMX_DEFAULT= DUCKDUCKGO_WEB_DEFAULT= RESULTHUNTER_DEFAULT= TUSKSEARCH_DEFAULT= GOOGLE_CSE_DEFAULT= MWMBL_DEFAULT= FYND_DEFAULT= WIBY_DEFAULT= YEP_DEFAULT= \
 OPENMETRICS= \
 PRIVACYPOLICY= \
 DONATE= \
-API= \
 CONTACT=https://vojk.au \
 FOOTER_MESSAGE= \
 ISSUE_URL=https://github.com/privau/searxng/issues GIT_URL=https://github.com/privau/searxng GIT_BRANCH=main

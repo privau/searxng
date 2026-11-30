@@ -64,8 +64,6 @@ Use the [Looking Glass](https://lg.as44354.net/) to find the closest one to you.
 
 * ```DONATE``` : sets the location of the donation page of the instance (Default: unset)
 
-* ```API``` : sets the API docs page URL and adds footer link (for example `/api`)
-
 * ```GIT_URL``` : sets the location of the Git repository. (for example `https://github.com/privau/searxng`)
 
 * ```GIT_BRANCH``` : sets the Git branch of the repository specified in `GIT_URL`. (for example `main`)
@@ -81,8 +79,6 @@ Use the [Looking Glass](https://lg.as44354.net/) to find the closest one to you.
 * ```SECRET_KEY``` : manually set the secret key for the instance. A random key will be generated on startup if not set.
 
 * ```FOOTER_MESSAGE``` : sets the footer message of the instance (Default: empty)
-
-* ```AUTHORISED_API``` : passwords for api (`key` or `key:limit`). (Default: empty)
 
 * ```OPENMETRICS``` : set the password for the Openmetrics endpoint (Default: empty)
 
