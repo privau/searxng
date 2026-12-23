@@ -1,7 +1,7 @@
 # alpine as base
 FROM docker.io/library/python:3.13-alpine AS builder
 
-ENV UPSTREAM_COMMIT=3d7dbb6a3d56a70ee3126750a152168a9baca078
+ENV UPSTREAM_COMMIT=65d37f2921eed93539ef3094af798d973363c64a
 
 # build deps
 RUN apk add --no-cache \
